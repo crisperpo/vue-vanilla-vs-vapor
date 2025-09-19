@@ -16,7 +16,7 @@ const displayVapor = ref(true)
     <component :is="displayVapor ? VaporComponent : VanillaComponent" />
   </div>
 </template>
-<style>
+<style scoped>
   .container {
     max-width: 600px;
     margin: 0 auto;

@@ -94,3 +94,25 @@ const swapRows = () => {
     </table>
   </main>
 </template>
+
+<style scoped>
+    header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    td {
+        padding: 0.25rem 0.5rem;
+        border-bottom: 1px dotted #ccc;
+    }
+</style>
