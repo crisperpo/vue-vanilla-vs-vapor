@@ -1,5 +1,5 @@
 <script setup vapor lang="ts">
-import { ref, shallowRef, nextTick } from 'vue'
+import { ref, shallowRef, nextTick, triggerRef } from 'vue'
 import type { ShallowRef } from 'vue'
 import { generateRandomFruits } from '../utils/index'
 
@@ -14,15 +14,56 @@ const create1000Rows = () => {
     })
 }
 
-const create10000Rows = () => {};
+const create10000Rows = () => {
+    const startTime = performance.now()
+    items.value = generateRandomFruits(10000)
+    nextTick(() => {
+        timer.value = performance.now() - startTime
+    })
+}
 
-const append1000Rows = () => {};
+const append1000Rows = () => {
+    const startTime = performance.now()
+    items.value.push(...generateRandomFruits(1000))
+    triggerRef(items)
+    nextTick(() => {
+        timer.value = performance.now() - startTime
+    })
+}
 
-const updateEvery10thRow = () => {};
+const updateEvery10thRow = () => {
+    const startTime = performance.now();
+    const _items = items.value;
+    for (let i = 0, len = _items.length; i < len; i += 10) {
+        _items[i]!.label.value += " !!!";
+    }
+    nextTick(() => {
+        timer.value = performance.now() - startTime;
+    });
+}
 
-const clear = () => {};
+const clear = () => {
+    const startTime = performance.now();
+    items.value = []
+    nextTick(() => {
+        timer.value = performance.now() - startTime;
+    });
+}
 
-const swapRows = () => {};
+const swapRows = () => {
+    const startTime = performance.now();
+    const _items = items.value;
+    if (_items.length > 998) {
+        const d1 = _items[1];
+        const d998 = _items[998];
+        _items[1] = d998!;
+        _items[998] = d1!;
+        triggerRef(items);
+    }
+    nextTick(() => {
+        timer.value = performance.now() - startTime;
+    });
+}
 </script>
 
 <template>
